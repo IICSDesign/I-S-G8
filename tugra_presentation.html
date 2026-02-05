@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voices of Conflict - Tuğra</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --primary: #2B5C3A;
+    --primary-light: #E8F0EB;
+    --accent: #D4763A;
+    --accent-light: #FDF0E8;
+    --text: #2C2C2C;
+    --text-light: #6B6B6B;
+    --turkish: #1A6B8A;
+    --turkish-light: #E6F2F7;
+    --border: #E0DDD6;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  /* --- SLIDE SYSTEM --- */
+  .slide {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 24px 120px;
+    max-width: 780px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+  }
+  .slide.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- NAVIGATION --- */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 2px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+  }
+  .nav-bar button {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-bar button:hover { transform: translateY(-1px); }
+  .btn-prev { background: var(--border); color: var(--text); }
+  .btn-next { background: var(--primary); color: white; }
+  .btn-next:hover { background: #1e4429; }
+  .slide-counter {
+    font-weight: 700;
+    color: var(--text-light);
+    font-size: 14px;
+  }
+
+  /* --- HEADER --- */
+  .student-header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 24px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .student-header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .student-header .subtitle {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  /* --- TYPOGRAPHY --- */
+  .slide-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .slide-subtitle {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  /* --- CONTENT BLOCKS --- */
+  .concept-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--primary);
+    box-shadow: var(--shadow);
+  }
+  .concept-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .turkish-line {
+    color: var(--turkish);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .definition {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .info-box {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .info-box h3 {
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  .accent-box {
+    background: var(--accent-light);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--accent);
+  }
+  .accent-box h3 {
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  .turkish-box {
+    background: var(--turkish-light);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--turkish);
+  }
+  .turkish-box p {
+    color: var(--turkish);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* --- TABLES --- */
+  .simple-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .simple-table th {
+    background: var(--primary);
+    color: white;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .simple-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    background: white;
+  }
+  .simple-table tr:last-child td { border-bottom: none; }
+  .simple-table .turkish-cell {
+    color: var(--turkish);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* --- STEP LIST --- */
+  .step-list {
+    list-style: none;
+    counter-reset: steps;
+  }
+  .step-list li {
+    counter-increment: steps;
+    padding: 14px 16px 14px 52px;
+    background: var(--card);
+    margin-bottom: 8px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: var(--shadow);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  /* --- EXAMPLES --- */
+  .example-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .example-tag {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+  }
+
+  .highlight { 
+    background: #FFF3CD; 
+    padding: 2px 6px; 
+    border-radius: 4px; 
+    font-weight: 700; 
+  }
+  strong { font-weight: 800; }
+
+  /* --- TIMELINE --- */
+  .timeline-item {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--accent);
+  }
+  .timeline-item .era {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 15px;
+  }
+  .timeline-item .time {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  .timeline-item .desc {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .slide { padding: 24px 16px 110px; }
+    .slide-title { font-size: 22px; }
+    .example-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="student-header">
+  <h1>TUGRA - Individuals & Societies</h1>
+  <div class="subtitle">Unit 3: Voices of Conflict &mdash; Mr. Mark's Class</div>
+</div>
+
+<!-- SLIDE 1: WELCOME -->
+<div class="slide active" id="slide-1">
+  <h2 class="slide-title">Welcome to Unit 3</h2>
+  <p class="slide-subtitle">Voices of Conflict &mdash; Sesler ve &Ccedil;at&#305;&#351;ma</p>
+
+  <div class="concept-card">
+    <h3>What is this unit about?</h3>
+    <p class="turkish-line">Bu &uuml;nite ne hakk&#305;nda?</p>
+    <p class="definition">In this unit, you will learn about <strong>music</strong> and <strong>graffiti</strong>.</p>
+    <p class="definition">You will learn how people use music and graffiti to <strong>show their feelings</strong> about big events and conflicts.</p>
+  </div>
+
+  <div class="turkish-box">
+    <p>Bu &uuml;nitede m&uuml;zik ve grafiti hakk&#305;nda &ouml;&#287;reneceksin. &#304;nsanlar&#305;n b&uuml;y&uuml;k olaylar ve &ccedil;at&#305;&#351;malar hakk&#305;ndaki duygular&#305;n&#305; g&ouml;stermek i&ccedil;in m&uuml;zi&#287;i ve grafitiyi nas&#305;l kulland&#305;klar&#305;n&#305; &ouml;&#287;reneceksin.</p>
+  </div>
+
+  <div class="info-box">
+    <h3>Big Idea</h3>
+    <p><strong>Graffiti and music show how people experienced events and conflicts and expressed their perspectives.</strong></p>
+    <p style="margin-top:8px; color: var(--turkish); font-weight:600; font-size:15px;">Grafiti ve m&uuml;zik, insanlar&#305;n olaylar&#305; ve &ccedil;at&#305;&#351;malar&#305; nas&#305;l ya&#351;ad&#305;&#287;&#305;n&#305; ve bak&#305;&#351; a&ccedil;&#305;lar&#305;n&#305; nas&#305;l ifade etti&#287;ini g&ouml;sterir.</p>
+  </div>
+</div>
+
+<!-- SLIDE 2: KEY WORDS -->
+<div class="slide" id="slide-2">
+  <h2 class="slide-title">3 Key Words</h2>
+  <p class="slide-subtitle">You need to know these words for this unit.</p>
+
+  <div class="concept-card">
+    <h3>Expression</h3>
+    <p class="turkish-line">&#304;fade</p>
+    <p class="definition">How people <strong>show feelings</strong> or ideas. They can use music, art, or words.</p>
+    <p class="definition" style="margin-top:8px;"><strong>Example:</strong> A sad song is an <span class="highlight">expression</span> of sadness.</p>
+  </div>
+
+  <div class="concept-card">
+    <h3>Identity</h3>
+    <p class="turkish-line">Kimlik</p>
+    <p class="definition"><strong>Who you are.</strong> Your beliefs, your culture, what makes you special.</p>
+    <p class="definition" style="margin-top:8px;"><strong>Example:</strong> Turkish music is part of Turkish <span class="highlight">identity</span>.</p>
+  </div>
+
+  <div class="concept-card">
+    <h3>Culture</h3>
+    <p class="turkish-line">K&uuml;lt&uuml;r</p>
+    <p class="definition">The <strong>traditions, beliefs, and way of life</strong> of a group of people.</p>
+    <p class="definition" style="margin-top:8px;"><strong>Example:</strong> Eating together during Ramazan is part of Turkish <span class="highlight">culture</span>.</p>
+  </div>
+</div>
+
+<!-- SLIDE 3: MORE KEY WORDS -->
+<div class="slide" id="slide-3">
+  <h2 class="slide-title">More Important Words</h2>
+  <p class="slide-subtitle">You will see these words in the unit too.</p>
+
+  <table class="simple-table">
+    <tr>
+      <th>English</th>
+      <th>T&uuml;rk&ccedil;e</th>
+      <th>What It Means</th>
+    </tr>
+    <tr>
+      <td><strong>Conflict</strong></td>
+      <td class="turkish-cell">&Ccedil;at&#305;&#351;ma</td>
+      <td>A fight or disagreement between people or groups.</td>
+    </tr>
+    <tr>
+      <td><strong>Perspective</strong></td>
+      <td class="turkish-cell">Bak&#305;&#351; a&ccedil;&#305;s&#305;</td>
+      <td>How one person sees something. Their point of view.</td>
+    </tr>
+    <tr>
+      <td><strong>Protest</strong></td>
+      <td class="turkish-cell">Protesto</td>
+      <td>When people say "NO" to something they think is wrong.</td>
+    </tr>
+    <tr>
+      <td><strong>Resistance</strong></td>
+      <td class="turkish-cell">Direni&#351;</td>
+      <td>Fighting back against something unfair.</td>
+    </tr>
+    <tr>
+      <td><strong>Oppression</strong></td>
+      <td class="turkish-cell">Bask&#305; / Zul&uuml;m</td>
+      <td>When a powerful group treats people badly.</td>
+    </tr>
+    <tr>
+      <td><strong>Discrimination</strong></td>
+      <td class="turkish-cell">Ayr&#305;mc&#305;l&#305;k</td>
+      <td>Treating people unfairly because they are different.</td>
+    </tr>
+  </table>
+</div>
+
+<!-- SLIDE 4: WHY DO PEOPLE MAKE MUSIC? -->
+<div class="slide" id="slide-4">
+  <h2 class="slide-title">Why Do People Make Music?</h2>
+  <p class="slide-subtitle">&#304;nsanlar neden m&uuml;zik yapar?</p>
+
+  <div class="info-box">
+    <h3>Music has many purposes</h3>
+    <p>People make music for many different reasons. Here are some:</p>
+  </div>
+
+  <div class="concept-card">
+    <h3>To Show Feelings</h3>
+    <p class="turkish-line">Duygular&#305; g&ouml;stermek i&ccedil;in</p>
+    <p class="definition">Happy music, sad music, angry music. Music helps people <strong>express emotions</strong>.</p>
+  </div>
+
+  <div class="concept-card">
+    <h3>To Tell Stories</h3>
+    <p class="turkish-line">Hikaye anlatmak i&ccedil;in</p>
+    <p class="definition">Songs can tell stories about people, places, and events.</p>
+  </div>
+
+  <div class="concept-card">
+    <h3>To Celebrate</h3>
+    <p class="turkish-line">Kutlamak i&ccedil;in</p>
+    <p class="definition">Wedding music, holiday music, victory songs.</p>
+  </div>
+
+  <div class="concept-card">
+    <h3>To Protest</h3>
+    <p class="turkish-line">Protesto etmek i&ccedil;in</p>
+    <p class="definition">Some songs say <strong>"this is wrong!"</strong> They fight for change.</p>
+  </div>
+
+  <div class="concept-card">
+    <h3>To Show Identity</h3>
+    <p class="turkish-line">Kimli&#287;i g&ouml;stermek i&ccedil;in</p>
+    <p class="definition">Music shows <strong>who we are</strong> and <strong>where we come from</strong>.</p>
+  </div>
+</div>
+
+<!-- SLIDE 5: CATEGORIES OF MUSIC -->
+<div class="slide" id="slide-5">
+  <h2 class="slide-title">Categories of Music</h2>
+  <p class="slide-subtitle">M&uuml;zik T&uuml;rleri</p>
+
+  <p style="margin-bottom: 20px;">We can organize music in different ways:</p>
+
+  <table class="simple-table">
+    <tr>
+      <th>Category</th>
+      <th>What It Means</th>
+      <th>Examples</th>
+    </tr>
+    <tr>
+      <td><strong>Genre</strong><br><span class="turkish-cell">T&uuml;r</span></td>
+      <td>The style of the music.</td>
+      <td>Pop, hip-hop, rock, jazz</td>
+    </tr>
+    <tr>
+      <td><strong>Culture</strong><br><span class="turkish-cell">K&uuml;lt&uuml;r</span></td>
+      <td>Music from a community or place.</td>
+      <td>Turkish folk music, K-Pop, Flamenco</td>
+    </tr>
+    <tr>
+      <td><strong>Purpose</strong><br><span class="turkish-cell">Ama&ccedil;</span></td>
+      <td>Why the music was made.</td>
+      <td>Protest songs, wedding songs, religious music</td>
+    </tr>
+    <tr>
+      <td><strong>Instruments</strong><br><span class="turkish-cell">Enstr&uuml;manlar</span></td>
+      <td>What makes the sound.</td>
+      <td>Guitar, drums, saz, electronic</td>
+    </tr>
+    <tr>
+      <td><strong>Time Period</strong><br><span class="turkish-cell">D&ouml;nem</span></td>
+      <td>When the music was made.</td>
+      <td>Old, modern, new</td>
+    </tr>
+  </table>
+
+  <div class="turkish-box">
+    <p>M&uuml;zi&#287;i farkl&#305; &#351;ekillerde grupland&#305;rabiliriz: t&uuml;r&uuml;ne, k&uuml;lt&uuml;r&uuml;ne, amac&#305;na, enstr&uuml;manlar&#305;na ve d&ouml;nemine g&ouml;re.</p>
+  </div>
+</div>
+
+<!-- SLIDE 6: HISTORY OF MUSIC -->
+<div class="slide" id="slide-6">
+  <h2 class="slide-title">History of Music</h2>
+  <p class="slide-subtitle">M&uuml;zi&#287;in Tarihi &mdash; A short timeline</p>
+
+  <div class="timeline-item">
+    <div class="era">Early Music</div>
+    <div class="time">Before 500</div>
+    <p class="desc">People used music to <strong>tell stories</strong> and <strong>pray</strong>. Drums, singing, dancing.</p>
+    <p style="color: var(--turkish); font-weight:600; font-size:14px; margin-top:4px;">&#304;nsanlar hikaye anlatmak ve dua etmek i&ccedil;in m&uuml;zik kulland&#305;.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="era">Religious Music</div>
+    <div class="time">500 &ndash; 1500</div>
+    <p class="desc">Music in <strong>churches, mosques, temples</strong>. Kings and queens had music too.</p>
+    <p style="color: var(--turkish); font-weight:600; font-size:14px; margin-top:4px;">Camilerde, kiliselerde ve tap&#305;naklarda m&uuml;zik. Krallar ve krali&ccedil;eler de m&uuml;zik dinledi.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="era">Music Travels the World</div>
+    <div class="time">1500 &ndash; 1800</div>
+    <p class="desc">Trade routes <strong>spread music</strong> between countries. Ottoman classical music, European classical music.</p>
+    <p style="color: var(--turkish); font-weight:600; font-size:14px; margin-top:4px;">Ticaret yollar&#305; m&uuml;zi&#287;i &uuml;lkeler aras&#305;nda yayd&#305;. Osmanl&#305; klasik m&uuml;zi&#287;i, Avrupa klasik m&uuml;zi&#287;i.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="era">Music of Resistance</div>
+    <div class="time">1800 &ndash; 1940</div>
+    <p class="desc">People moved to new countries. They made music about being <strong>strong</strong> and <strong>fighting back</strong>. Blues, protest songs.</p>
+    <p style="color: var(--turkish); font-weight:600; font-size:14px; margin-top:4px;">&#304;nsanlar yeni &uuml;lkelere ta&#351;&#305;nd&#305;. G&uuml;&ccedil;l&uuml; olmak ve direnmek hakk&#305;nda m&uuml;zik yapt&#305;lar.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="era">City Music</div>
+    <div class="time">1940 &ndash; 1980</div>
+    <p class="desc">Big cities made new music. <strong>Jazz, Rock, Salsa.</strong> Music showed city life and identity.</p>
+    <p style="color: var(--turkish); font-weight:600; font-size:14px; margin-top:4px;">B&uuml;y&uuml;k &#351;ehirler yeni m&uuml;zikler yaratt&#305;. Caz, Rock, Salsa.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="era">Global &amp; Digital Music</div>
+    <div class="time">1980 &ndash; Now</div>
+    <p class="desc">Internet and streaming. Music from everywhere: <strong>K-Pop, hip-hop, Latin trap.</strong> You can listen to any music in the world.</p>
+    <p style="color: var(--turkish); font-weight:600; font-size:14px; margin-top:4px;">&#304;nternet ve dijital m&uuml;zik. D&uuml;nyan&#305;n her yerinden m&uuml;zik dinleyebilirsin.</p>
+  </div>
+</div>
+
+<!-- SLIDE 7: WHAT YOU NEED TO DO -->
+<div class="slide" id="slide-7">
+  <h2 class="slide-title">What You Need to Do</h2>
+  <p class="slide-subtitle">Bu &uuml;nitede ne yapman gerekiyor?</p>
+
+  <div class="accent-box">
+    <h3>Your Tasks in This Unit</h3>
+    <p>Mr. Mark will give you worksheets. Here is what you will do:</p>
+  </div>
+
+  <ol class="step-list">
+    <li><strong>Learn the key words</strong> &mdash; Expression, Identity, Culture, Conflict, Perspective.</li>
+    <li><strong>Think about music</strong> &mdash; Why do people make music? What is music for?</li>
+    <li><strong>Sort music into categories</strong> &mdash; Genre, Culture, Purpose, Instruments, Time.</li>
+    <li><strong>Learn about the history of music</strong> &mdash; How music changed over time.</li>
+    <li><strong>Give your opinion</strong> &mdash; Do you agree or disagree with statements about music?</li>
+  </ol>
+
+  <div class="turkish-box">
+    <p>Anahtar kelimeleri &ouml;&#287;reneceksin, m&uuml;zik hakk&#305;nda d&uuml;&#351;&uuml;neceksin, m&uuml;zi&#287;i kategorilere ay&#305;racaks&#305;n, m&uuml;zi&#287;in tarihini &ouml;&#287;reneceksin ve fikirlerini payla&#351;acaks&#305;n.</p>
+  </div>
+
+  <div class="info-box" style="margin-top: 20px;">
+    <h3>Remember</h3>
+    <p>You have <strong>worksheets</strong> to help you. Use your <strong>word bank</strong>. Ask for help when you need it.</p>
+    <p style="color: var(--turkish); font-weight:600; font-size:15px; margin-top:6px;">&#199;al&#305;&#351;ma yapraklar&#305;n var. Kelime bankas&#305;n&#305; kullan. &#304;htiyac&#305;n oldu&#287;unda yard&#305;m iste.</p>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-bar">
+  <button class="btn-prev" onclick="changeSlide(-1)">Back</button>
+  <span class="slide-counter"><span id="current">1</span> / <span id="total">7</span></span>
+  <button class="btn-next" onclick="changeSlide(1)">Next</button>
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 7;
+
+  function changeSlide(dir) {
+    const next = currentSlide + dir;
+    if (next < 1 || next > totalSlides) return;
+    document.getElementById('slide-' + currentSlide).classList.remove('active');
+    currentSlide = next;
+    document.getElementById('slide-' + currentSlide).classList.add('active');
+    document.getElementById('current').textContent = currentSlide;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+</script>
+
+</body>
+</html>
